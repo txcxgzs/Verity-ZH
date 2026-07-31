@@ -1,0 +1,23 @@
+# 本地官方文件、生成物与历史整合包（不得提交）
+.local-release-assets/
+.work/
+dist/
+build/
+*.spec
+*.jar
+*.zip
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 用户配置和密钥
+*.log
+*.key
+*.secret
+config.json
+.env
+.env.*
+!.env.example
