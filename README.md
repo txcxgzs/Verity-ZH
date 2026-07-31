@@ -2,6 +2,14 @@
 
 面向 Minecraft Java 玩家制作的 Verity JE 5.7.3 简体中文版本，包含界面、提示、聊天约束及中文语音适配。
 
+## 新手直接下载
+
+- **第一步：[下载一键安装器](https://github.com/txcxgzs/Verity-ZH/releases/latest/download/Verity-ZH-Installer.exe)**
+- **需要中文语音：[下载中文语音助手](https://github.com/txcxgzs/Verity-ZH/releases/latest/download/Verity%E4%B8%AD%E6%96%87%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8B-%E7%8E%B0%E4%BB%A3%E7%89%88.zip)**
+- **第一次使用：[按这份五步教程操作](docs/新手快速上手.md)**
+
+只想打字聊天的玩家下载第一个文件即可；需要 Verity 说中文、听懂中文麦克风时，再下载第二个文件。
+
 本项目采用本地生成方式：安装器从 Modrinth 官方 CDN 下载原版，校验 SHA-512，在玩家电脑上应用中文补丁，再校验生成结果。仓库和安装器本身不携带 Verity 官方 JAR。
 
 > **MiMoTTSFree（MiMo TTS Free）**：本整合重点推荐的中文语音方案，使用小米 MiMo-V2.5-TTS 生成自然中文语音。小米官方目前将该模型标注为“限时免费”，不是永久免费的承诺。本项目没有接受小米或任何 LLM 服务商赞助，也不存在官方合作关系。
