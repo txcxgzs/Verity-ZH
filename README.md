@@ -220,7 +220,7 @@ ASR 模型：mimo-v2.5-asr
 官方版本 ID：yAt0wv1Z
 官方文件大小：246481139 字节
 官方 JAR SHA-512：15cd8d895788f4859ecf442b7a970c8bca3b30db99aa170639b5f003a18b0f0255bdf5b042eb95a686ac51ecec80afbfeb766654c3471f5cc890664982cd9c81
-生成结果 SHA-256：5e305d449c90886b48bca3dea2ac9a0053fcd11e6dff64b89bcd75d0ed35c2f0
+生成结果 SHA-256：c0e26a1c548d7b869fc5dd8dbb5015db137f065809a6d9abc47fdeefbcc2b51f
 ```
 
 ## 开发与构建

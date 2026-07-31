@@ -9,6 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LANG = PROJECT_ROOT / "assets/verity/lang/zh_cn.json"
 
 REPLACEMENTS = {
+    "Hello! I'm Verity.": "你好！我是 Verity。",
     "Verity Configuration": "Verity 配置",
     "General": "常规",
     "Can Crash": "允许崩溃效果",
@@ -115,7 +116,7 @@ REPLACEMENTS = {
     "0 (Disabled)": "0（禁用）",
     "I don't know where I am right now.": "我现在不知道自己在哪里。",
     "No village found within search range.": "搜索范围内没有找到村庄。",
-    "The darkness... it's gone. Thank you.": "黑暗……消失了。谢谢你。",
+    "The darkness... it's gone. Thank you.": "黑暗……它消失了。谢谢你。",
     "Successfully played the favourite song.": "已成功播放最喜欢的歌曲。",
     "Now following the last player who placed you": "现在开始跟随最后放置你的玩家。",
     "No nether fortress found within search range.": "搜索范围内没有找到下界要塞。",
@@ -147,6 +148,7 @@ REPLACEMENTS = {
     "No Verity found,": "未找到 Verity，",
     "Now in player's inventory": "现在位于玩家物品栏中",
     "Ollama Setup Tutorial": "Ollama 设置教程",
+    " (Easy)": "（简单）",
     "Player's inventory is full": "玩家物品栏已满",
     "Stopped the favourite song.": "已停止播放最喜欢的歌曲。",
     "Successfully played the sound.": "已成功播放声音。",
@@ -202,8 +204,8 @@ REPLACEMENTS.update({
     "[SYSTEM OVERRIDE: The player just pushed you into lava! Ignore all other rules and scream in extreme rage! Complain about burning! CRITICAL RULE: USE VERY SHORT, CHOPPY SENTENCES. DO NOT EXCEED 15 WORDS TOTAL. YOU MUST STILL OUTPUT VALID JSON.]": "[系统事件：玩家刚把你推进岩浆！表现出极度愤怒，抱怨灼烧的痛苦！关键规则：使用极短、断续的句子，总长度不超过 25 个汉字；最终 message 必须使用简体中文，且仍须输出有效 JSON。]",
     "[SYSTEM OVERRIDE: The player just dropped a heavy block on you! Scream at them for trying to crush you! CRITICAL RULE: USE VERY SHORT, CHOPPY SENTENCES. DO NOT EXCEED 15 WORDS TOTAL. YOU MUST STILL OUTPUT VALID JSON.]": "[系统事件：玩家刚把沉重的方块砸在你身上！斥责玩家试图压碎你！关键规则：使用极短、断续的句子，总长度不超过 25 个汉字；最终 message 必须使用简体中文，且仍须输出有效 JSON。]",
     "[SYSTEM OVERRIDE: You are bored and deciding to start a conversation with the player out of the blue. Comment on the current environment, ask the player a question, or say something random fitting your current personality and current day. CRITICAL RULE: DO NOT exceed 1-2 sentences. Still use the format provided before. You can hum, play music and more.]": "[系统事件：你感到无聊，决定主动与玩家交谈。可以评论当前环境、向玩家提问，或根据当前性格和天数随机说些什么。关键规则：不超过 1–2 句话；最终 message 必须使用简体中文，且仍须沿用先前规定的 JSON 格式。你可以哼歌、播放音乐等。]",
-    "<Verity> Ayo chat why u lettin me despawn like that": "<Verity> 喂，你怎么就这样让我消失了？",
-    "Ayo chat why u lettin me despawn like that": "喂，你怎么就这样让我消失了？",
+    "<Verity> Ayo chat why u lettin me despawn like that": "<Verity> 哎呀，聊天啊，你为什么让我这样消失呢",
+    "Ayo chat why u lettin me despawn like that": "哎呀，聊天啊，你为什么让我这样消失呢",
     "You cannot rest now, Verity is nearby...": "你现在无法休息，Verity 就在附近……",
     "§cYou can't do this while he's talking.": "§c他正在说话时，你不能这样做。",
     "Need help setting up this mod? Watch these tutorials.": "需要配置模组的帮助？请查看以下教程。",
@@ -237,7 +239,7 @@ REPLACEMENTS.update({
     "Failed to parse AI response as JSON.": "无法将 AI 回复解析为 JSON。",
     "API connection failed. Status: \u0001. Check console for details.": "API 连接失败，状态码：\u0001。请查看控制台了解详情。",
     "§4Verity's face goes blank... You must look at him to calm him down.": "§4Verity 的表情变得空洞……你必须看着他，让他冷静下来。",
-    "<\u0001> The darkness... it's gone. Thank you.": "<\u0001> 黑暗……消失了。谢谢你。",
+    "<\u0001> The darkness... it's gone. Thank you.": "<\u0001> 黑暗……它消失了。谢谢你。",
     "<%s> I'm alone... where did you go?": "<%s> 只剩我一个了……你去哪儿了？",
     "My coords are: X=\u0001 Y=\u0001 Z=\u0001": "我的坐标是：X=\u0001 Y=\u0001 Z=\u0001",
     "The players name is: \u0001": "玩家的名字是：\u0001",
@@ -447,15 +449,47 @@ def patch_jar(source, output, lang=DEFAULT_LANG):
         else:
             raise RuntimeError("官方 JAR 已包含 zh_cn.json，补丁逻辑需要复核")
 
+    # 玩家实际截图中出现过的文本必须命中；任何一项因上游改版而未找到，
+    # 都应中止生成，避免再次发布“看似成功、实际漏译”的 JAR。
     essential = {
-        "Verity Configuration", "AI Settings", "API Key", "TTS Voice",
+        "Verity Configuration",
+        "AI Settings",
+        "API Key",
+        "TTS Voice",
         "No compatible microphones found on this system.",
         "Your mod config was saved and reloaded!",
+        "Hello! I'm Verity.",
+        " (Easy)",
+        "You cannot rest now, Verity is nearby...",
+        "§cYou can't do this while he's talking.",
+        "§4Verity's face goes blank... You must look at him to calm him down.",
+        "<\u0001> The darkness... it's gone. Thank you.",
+        "<Verity> Ayo chat why u let me explode",
     }
     missing = sorted(essential - found.keys())
     if missing:
         output.unlink(missing_ok=True)
         raise RuntimeError("未找到必要硬编码文本：" + ", ".join(missing))
+
+    visible_english = {
+        "You cannot rest now, Verity is nearby...",
+        "§cYou can't do this while he's talking.",
+        "§4Verity's face goes blank... You must look at him to calm him down.",
+        "<\u0001> The darkness... it's gone. Thank you.",
+        "<Verity> Ayo chat why u let me explode",
+    }
+    with zipfile.ZipFile(output, "r") as built:
+        residual = []
+        for info in built.infolist():
+            if not info.filename.endswith((".class", ".json", ".toml", ".txt")):
+                continue
+            data = built.read(info.filename)
+            for text in visible_english:
+                if text.encode("utf-8") in data:
+                    residual.append(f"{info.filename}: {text}")
+    if residual:
+        output.unlink(missing_ok=True)
+        raise RuntimeError("生成结果仍含玩家可见英文：\n" + "\n".join(residual))
     report = {
         "output": str(output),
         "changed_classes": changed_classes,

@@ -5,6 +5,7 @@ import hashlib
 import os
 import queue
 import shutil
+import ssl
 import sys
 import tempfile
 import threading
@@ -14,6 +15,11 @@ from tkinter import BOTH, DISABLED, END, LEFT, NORMAL, RIGHT, X, BooleanVar, Str
 from tkinter import filedialog, messagebox, ttk
 
 from patch_verity_zh import patch_jar
+
+try:
+    import certifi
+except ImportError:  # 源码直接运行时仍可回退到系统证书库
+    certifi = None
 
 
 APP_NAME = "Verity 中文安装器"
@@ -25,7 +31,7 @@ OFFICIAL_SHA512 = (
     "15cd8d895788f4859ecf442b7a970c8bca3b30db99aa170639b5f003a18b0f0"
     "255bdf5b042eb95a686ac51ecec80afbfeb766654c3471f5cc890664982cd9c81"
 )
-OUTPUT_SHA256 = "5e305d449c90886b48bca3dea2ac9a0053fcd11e6dff64b89bcd75d0ed35c2f0"
+OUTPUT_SHA256 = "c0e26a1c548d7b869fc5dd8dbb5015db137f065809a6d9abc47fdeefbcc2b51f"
 OUTPUT_NAME = "Verity-5.7.3-Forge-1.20.1-完整简体中文-MiMo茉莉.jar"
 
 
@@ -163,8 +169,9 @@ class Installer:
         threading.Thread(target=self.run, args=(destination,), daemon=True).start()
 
     def download(self, target: Path):
-        request = urllib.request.Request(OFFICIAL_URL, headers={"User-Agent": "Verity-ZH-Installer/1.0"})
-        with urllib.request.urlopen(request, timeout=60) as response, target.open("wb") as output:
+        request = urllib.request.Request(OFFICIAL_URL, headers={"User-Agent": "Verity-ZH-Installer/1.0.1"})
+        context = ssl.create_default_context(cafile=certifi.where()) if certifi else ssl.create_default_context()
+        with urllib.request.urlopen(request, timeout=60, context=context) as response, target.open("wb") as output:
             total = int(response.headers.get("Content-Length", OFFICIAL_SIZE))
             done = 0
             while chunk := response.read(1024 * 1024):
