@@ -5,7 +5,7 @@
 ## 新手直接下载
 
 - **第一步：[下载一键安装器](https://github.com/txcxgzs/Verity-ZH/releases/latest/download/Verity-ZH-Installer.exe)**
-- **需要中文语音：[下载中文语音助手](https://github.com/txcxgzs/Verity-ZH/releases/latest/download/Verity%E4%B8%AD%E6%96%87%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8B-%E7%8E%B0%E4%BB%A3%E7%89%88.zip)**
+- **需要中文语音：[下载中文语音助手](https://github.com/txcxgzs/Verity-ZH/releases/latest/download/Verity.-.zip)**
 - **第一次使用：[按这份五步教程操作](docs/新手快速上手.md)**
 
 只想打字聊天的玩家下载第一个文件即可；需要 Verity 说中文、听懂中文麦克风时，再下载第二个文件。
